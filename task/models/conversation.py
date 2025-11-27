@@ -14,4 +14,7 @@ class Conversation:
 
     def get_messages(self) -> list[Message]:
         return self.messages
+
+    def get_messages_as_dict(self) -> list[dict]:
+        return [m.to_dict() for m in self.messages]
     
