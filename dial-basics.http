@@ -1,0 +1,28 @@
+# dial-basics
+
+###
+# @name models
+GET https://ai-proxy.lab.epam.com/openai/models
+Api-Key: {{$env.YOUR_DIAL_API_KEY}}
+
+###
+# @name applications
+GET https://ai-proxy.lab.epam.com/openai/applications
+Api-Key: YOUR_API_KEY
+
+###
+# @name gpt/chat/completion Copy
+POST https://ai-proxy.lab.epam.com/openai/deployments/gpt-4o/chat/completions
+Api-Key: {{$env.YOUR_DIAL_API_KEY}}
+accept: application/json
+Content-Type: application/json
+
+{
+  "stream": false,
+  "messages": [
+    {
+      "role": "user",
+      "content": "Can I add `strict`: true, when using anthropic models?"
+    }
+  ]
+}
